@@ -44,6 +44,32 @@ h1{font-size:clamp(38px,8vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 @keyframes bg{to{background-position:100% 100%}}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(-7px) rotate(5deg)}}@keyframes noteIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes drop{to{transform:translateY(110vh) rotate(540deg);opacity:0}}@keyframes floatUp{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(30deg);opacity:0}}
 @media(max-width:480px){.flower-left{left:-34px;bottom:1%;width:132px}.flower-right{right:-34px;bottom:1%;width:132px}.flower-top{right:-14px;top:2%;width:92px;opacity:.9}body{padding:16px}.card{border-radius:24px}.note{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* A more polished keepsake-card treatment */
+body{background:radial-gradient(ellipse at 12% 14%,#ffe4d5 0,transparent 34%),radial-gradient(ellipse at 88% 82%,#e9ddf8 0,transparent 38%),linear-gradient(135deg,#fff8ed,#fff0f2 52%,#f5efff)}
+.wrap{width:min(100%,600px);position:relative;padding:18px 0}
+.wrap:before,.wrap:after{content:"✿";position:absolute;color:#d99ab2;font-size:32px;opacity:.72;z-index:2;pointer-events:none;text-shadow:0 4px 12px #b77d9b22}
+.wrap:before{top:2px;left:-18px;transform:rotate(-22deg)}.wrap:after{right:-18px;bottom:18px;transform:rotate(18deg);color:#b5a2cf}
+.card{padding:clamp(34px,6vw,58px);border-radius:34px;background:linear-gradient(145deg,#fffefaed,#fffaf6f5);border:1px solid #fff;box-shadow:0 28px 80px #7d638b20,0 7px 22px #d6a9b51c,inset 0 0 0 1px #f2e5e9;isolation:isolate}
+.card:before{content:"";position:absolute;inset:11px;border:1px solid #ecd9df;border-radius:25px;pointer-events:none;opacity:.9}
+.card:after{content:"";position:absolute;inset:17px;border:1px dashed #ead9df;border-radius:20px;pointer-events:none;opacity:.58}
+.tape{z-index:3;width:94px;height:25px;background:linear-gradient(135deg,#ffe8a8d9,#ffdca0c9);box-shadow:0 2px 7px #c9a56a20}
+.doodle{position:relative;z-index:1;display:grid;place-items:center;width:54px;height:54px;border-radius:19px;margin:5px auto 17px;background:linear-gradient(145deg,#fff0f2,#f5eaff);box-shadow:0 7px 18px #b18ba51c;border:1px solid #f2dfe8}
+.kicker,h1,.sub,.envelope-trigger,.envelope-caption,.note,.footer{position:relative;z-index:1}
+.kicker{color:#b0849a}
+h1{color:#655171;text-shadow:0 3px 0 #f8e8ee}
+.sub{max-width:380px}
+.envelope-trigger{margin-top:32px;filter:drop-shadow(0 14px 15px #9a79a52b)}
+.envelope-caption{display:inline-block;padding:8px 15px;margin-top:4px;border-radius:999px;background:#f9eef3;color:#977b91;letter-spacing:.1em}
+.note{position:relative;background:linear-gradient(145deg,#fffaf6,#fff5f0);border:1px solid #ead6dc;box-shadow:0 12px 30px #a47d8d12,inset 0 0 0 5px #fff9f5;padding:clamp(22px,4vw,30px)}
+.note:before{content:"";position:absolute;inset:8px;border:1px dashed #ead6dc;border-radius:15px;pointer-events:none}
+.note h2,.note p{position:relative;z-index:1}
+.note h2{color:#80658c}
+.note p{color:#5d5365}
+.footer{display:inline-block;margin-top:25px;padding:7px 14px;border-radius:999px;background:#faf1f3d9;color:#a18b9d}
+.card .tape{transform:translateX(-50%) rotate(-4deg)}
+@media(max-width:480px){.wrap{padding:16px 0}.wrap:before{left:-8px;font-size:24px}.wrap:after{right:-8px;font-size:24px}.card{padding:34px 22px;border-radius:28px}.card:before{inset:8px;border-radius:20px}.card:after{inset:13px;border-radius:16px}.note{padding:22px 18px}}
+
 </style>
 </head>
 <body>
