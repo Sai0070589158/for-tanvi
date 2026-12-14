@@ -39,7 +39,7 @@ button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 #5e4d7
 <p class="sub">Hey you! There's a little note waiting for you. 🌼</p>
 <button id="open" type="button">Open your little note ✉️</button>
 
-<audio id="song" src="tanvi-song.mp3" preload="auto"></audio>
+<audio id="song" src="https://sai0070589158.github.io/for-tanvi/tanvi-song.mp3" preload="auto"></audio>
 <article class="note" id="note" aria-live="polite">
 <h2>Hey Tanvi,</h2>
 <p>I'm genuinely sorry for not texting you on time and not explaining things properly. I know I messed up, and I'm trying to change my ways and become better at communicating.</p>
@@ -53,7 +53,7 @@ button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 #5e4d7
 const open=document.getElementById('open'),note=document.getElementById('note'),song=document.getElementById('song');
 open.addEventListener('click',()=>{
  if(note.classList.contains('show')){note.classList.remove('show');open.textContent='Open your little note ✉️';song.pause();song.currentTime=0;return}
- note.classList.add('show');open.textContent='Close the note 💌';song.currentTime=0;song.play().catch(()=>{});
+ note.classList.add('show');open.textContent='Close the note 💌';song.currentTime=0;song.load();song.play().catch(error=>console.warn('Audio playback was blocked or unavailable:',error));
  for(let i=0;i<34;i++){const bit=document.createElement('span');bit.className='confetti';bit.textContent=['✦','♥','🌼','♡','•'][i%5];bit.style.left=Math.random()*100+'vw';bit.style.fontSize=(12+Math.random()*16)+'px';bit.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(bit);bit.addEventListener('animationend',()=>bit.remove())}
 });
 for(let i=0;i<12;i++){const e=document.createElement('span');e.className='floaty';e.textContent=['♡','✿','☁'][i%3];e.style.left=Math.random()*100+'vw';e.style.animationDelay=(-Math.random()*9)+'s';e.style.fontSize=(15+Math.random()*16)+'px';document.body.appendChild(e)}
