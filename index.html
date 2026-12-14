@@ -38,6 +38,11 @@ h1{font-size:clamp(38px,8vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 .note{display:none;text-align:left;margin-top:25px;padding:25px;border-radius:21px;background:#fff8f2;border:1px dashed #e8c9d4;animation:noteIn .7s ease both}
 .note.show{display:block}.note h2{text-align:center;color:#765f8a;font-family:Georgia,serif;font-weight:400;font-style:italic;font-size:27px;margin:0 0 18px}
 .note p{font-size:16px;line-height:1.85;margin:0 0 14px;color:#5d5365}.note p:last-child{margin:0}
+.still-mad{display:block;margin:22px auto 0;padding:12px 22px;border:1px solid #efc5d3;border-radius:999px;background:linear-gradient(135deg,#fff0f4,#f6eaff);color:#86627d;font:700 14px ui-rounded,"Trebuchet MS",system-ui,sans-serif;cursor:pointer;box-shadow:0 7px 16px #bb8da51c;transition:transform .2s,box-shadow .2s}
+.still-mad:hover{transform:translateY(-3px);box-shadow:0 11px 20px #bb8da52b}
+.kitty-reveal{display:none;margin:20px auto 2px;max-width:300px;animation:noteIn .65s ease both}
+.kitty-reveal.show{display:block}.kitty-reveal img{display:block;width:100%;height:auto;border-radius:20px;filter:drop-shadow(0 10px 16px #98778b30)}
+.kitty-caption{font-size:13px;color:#9a7c92;margin:10px 0 0;text-align:center;font-style:italic}
 .footer{font-size:12px;color:#a394aa;margin-top:25px}
 .confetti{position:fixed;top:-24px;z-index:5;pointer-events:none;animation:drop 2.8s ease-in forwards}
 .floaty{position:fixed;bottom:-30px;z-index:-1;pointer-events:none;animation:floatUp 9s linear infinite;opacity:.65}
@@ -91,12 +96,15 @@ h1{color:#655171;text-shadow:0 3px 0 #f8e8ee}
 <p>I'm genuinely sorry for not texting you on time and not explaining things properly. I know I messed up, and I'm trying to change my ways and become better at communicating.</p>
 <p>You matter to me, and I don't want my actions to make you feel otherwise.</p>
 <p>I'll try to show you through my actions, not just words. ❤️</p>
+<button class="still-mad" id="still-mad" type="button">Still mad? 🥺</button>
+<div class="kitty-reveal" id="kitty-reveal" aria-live="polite"><img src="still-mad-kitty.webp" alt="A cute kitten holding a bouquet of pink peonies"><p class="kitty-caption">A tiny peony bouquet to make you smile 🌸</p></div>
 </article>
 <div class="footer">A small note, made just for you ☁️</div>
 </section>
 </main>
 <script>
-const open=document.getElementById('open'),note=document.getElementById('note'),song=document.getElementById('song'),caption=document.getElementById('envelope-caption');
+const open=document.getElementById('open'),note=document.getElementById('note'),song=document.getElementById('song'),caption=document.getElementById('envelope-caption'),stillMad=document.getElementById('still-mad'),kitty=document.getElementById('kitty-reveal');
+stillMad.addEventListener('click',()=>{kitty.classList.toggle('show');stillMad.textContent=kitty.classList.contains('show')?'Okay, one more look 💗':'Still mad? 🥺'});
 function toggleNote(){
  if(note.classList.contains('show')){note.classList.remove('show');open.classList.remove('opened');caption.textContent='Tap the envelope to open';open.setAttribute('aria-label',"Open Tanvi's letter");song.pause();song.currentTime=0;return}
  note.classList.add('show');open.classList.add('opened');caption.textContent='Your letter is open';open.setAttribute('aria-label',"Close Tanvi's letter");song.currentTime=0;song.volume=0.85;const playback=song.play();if(playback)playback.catch(error=>console.warn('Audio playback failed:',error));
