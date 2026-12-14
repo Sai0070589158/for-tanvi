@@ -37,9 +37,8 @@ button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 #5e4d7
 <div class="kicker">A tiny something for</div>
 <h1>Tanvi!</h1>
 <p class="sub">Hey you! There's a little note waiting for you. 🌼</p>
-<button id="open" type="button">Open your little note ✉️</button>\n<button class="music-btn" id="music" type="button" aria-pressed="false">♫ Play a little tune</button>
-
-<article class="note" id="note" aria-live="polite">
+<button id="open" type="button">Open your little note ✉️</button>\n
+<audio id="song" src="tanvi-song.mp3" preload="auto"></audio>\n<article class="note" id="note" aria-live="polite">
 <h2>Hey Tanvi,</h2>
 <p>I'm genuinely sorry for not texting you on time and not explaining things properly. I know I messed up, and I'm trying to change my ways and become better at communicating.</p>
 <p>You matter to me, and I don't want my actions to make you feel otherwise.</p>
@@ -49,27 +48,10 @@ button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 #5e4d7
 </section>
 </main>
 <script>
-const open=document.getElementById('open'),note=document.getElementById('note');
-const music=document.getElementById('music');
-let audioCtx=null,musicTimer=null,musicStep=0;
-const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
-function playNote(freq){
- const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
- osc.type='sine';osc.frequency.value=freq;
- gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.055,now+0.035);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.34);
- osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+0.36);
-}
-music.addEventListener('click',async()=>{
- if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
- if(audioCtx.state==='suspended')await audioCtx.resume();
- if(musicTimer){clearInterval(musicTimer);musicTimer=null;music.textContent='♫ Play a little tune';music.setAttribute('aria-pressed','false');return}
- playNote(melody[musicStep++%melody.length]);
- musicTimer=setInterval(()=>playNote(melody[musicStep++%melody.length]),420);
- music.textContent='♫ Pause the tune';music.setAttribute('aria-pressed','true');
-});
+const open=document.getElementById('open'),note=document.getElementById('note'),song=document.getElementById('song');
 open.addEventListener('click',()=>{
- if(note.classList.contains('show')){note.classList.remove('show');open.textContent='Open your little note ✉️';return}
- note.classList.add('show');open.textContent='Close the note 💌';
+ if(note.classList.contains('show')){note.classList.remove('show');open.textContent='Open your little note ✉️';song.pause();song.currentTime=0;return}
+ note.classList.add('show');open.textContent='Close the note 💌';song.currentTime=0;song.play().catch(()=>{});
  for(let i=0;i<34;i++){const bit=document.createElement('span');bit.className='confetti';bit.textContent=['✦','♥','🌼','♡','•'][i%5];bit.style.left=Math.random()*100+'vw';bit.style.fontSize=(12+Math.random()*16)+'px';bit.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(bit);bit.addEventListener('animationend',()=>bit.remove())}
 });
 for(let i=0;i<12;i++){const e=document.createElement('span');e.className='floaty';e.textContent=['♡','✿','☁'][i%3];e.style.left=Math.random()*100+'vw';e.style.animationDelay=(-Math.random()*9)+'s';e.style.fontSize=(15+Math.random()*16)+'px';document.body.appendChild(e)}
