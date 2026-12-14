@@ -15,9 +15,19 @@ body:before,body:after{content:"";position:fixed;width:280px;height:280px;border
 .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a08ba9;font-weight:800}
 h1{font-size:clamp(38px,8vw,58px);line-height:1.05;letter-spacing:-.05em;margin:13px 0;color:#675477}
 .sub{font-size:16px;line-height:1.7;color:var(--muted);margin:0 auto 24px;max-width:360px}
-button{display:block;width:min(100%,280px);margin:0 auto;border:0;border-radius:999px;padding:15px 24px;background:#806b9a;color:white;font-weight:750;font-size:15px;letter-spacing:.01em;cursor:pointer;box-shadow:0 7px 0 #5e4d75,0 12px 24px #806b9a30;transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 #5e4d75,0 16px 28px #806b9a35}button:active{transform:translateY(3px);box-shadow:0 3px 0 #5e4d75}button:focus-visible{outline:3px solid #e8a7c1;outline-offset:5px}
 .hint{font-size:12px;color:#a394aa;margin-top:19px}
+.envelope-trigger{position:relative;width:190px;height:125px;margin:28px auto 12px;cursor:pointer;outline:none;filter:drop-shadow(0 12px 12px #806b9a24);transition:transform .25s}
+.envelope-trigger:hover{transform:translateY(-5px) rotate(-2deg)}.envelope-trigger:focus-visible{outline:3px solid #e8a7c1;outline-offset:9px;border-radius:12px}
+.envelope-back{position:absolute;inset:0;background:#e9c9e3;border-radius:10px}
+.envelope-paper{position:absolute;left:15px;right:15px;top:-12px;height:92px;background:#fffdf8;border:1px solid #f0dce8;border-radius:7px;transition:transform .65s ease}
+.envelope-front{position:absolute;inset:25px 0 0;background:#d9b7d8;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 10px 10px}
+.envelope-flap{position:absolute;inset:0 0 auto;height:75px;background:#edcfe3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .55s ease;z-index:2}
+.envelope-seal{position:absolute;z-index:3;left:50%;top:58px;transform:translateX(-50%);font-size:27px;transition:opacity .2s}
+.envelope-caption{font-size:12px;letter-spacing:.08em;color:#927c9c;text-transform:uppercase;font-weight:800}
+.envelope-trigger.opened .envelope-flap{transform:rotateX(180deg)}.envelope-trigger.opened .envelope-paper{transform:translateY(-58px)}
+.peony-garden{display:flex;justify-content:center;align-items:end;gap:8px;margin:-4px auto 18px;min-height:112px}
+.peony{width:94px;height:104px;overflow:visible;opacity:0;transform:translateY(16px) scale(.75);transform-origin:bottom;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.note.show .peony{opacity:1;transform:translateY(0) scale(1)}.note.show .peony:nth-child(2){transition-delay:.16s}.note.show .peony:nth-child(3){transition-delay:.3s}
 .note{display:none;text-align:left;margin-top:25px;padding:25px;border-radius:21px;background:#fff8f2;border:1px dashed #e8c9d4;animation:noteIn .7s ease both}
 .note.show{display:block}.note h2{text-align:center;color:#765f8a;font-family:Georgia,serif;font-weight:400;font-style:italic;font-size:27px;margin:0 0 18px}
 .note p{font-size:16px;line-height:1.85;margin:0 0 14px;color:#5d5365}.note p:last-child{margin:0}
@@ -37,11 +47,17 @@ button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 #5e4d7
 <div class="kicker">A tiny something for</div>
 <h1>Tanvi!</h1>
 <p class="sub">Hey you! There's a little note waiting for you. 🌼</p>
-<button id="open" type="button">Open your little note ✉️</button>
+<div class="envelope-trigger" id="open" role="button" tabindex="0" aria-label="Open Tanvi's letter">
+<div class="envelope-back"></div><div class="envelope-paper"></div><div class="envelope-flap"></div><div class="envelope-front"></div><span class="envelope-seal">💗</span>
+</div><div class="envelope-caption" id="envelope-caption">Tap the envelope to open</div>
 
 <audio id="song" src="https://sai0070589158.github.io/for-tanvi/tanvi-song.mp3" preload="auto" playsinline></audio>
 <article class="note" id="note" aria-live="polite">
-<h2>Hey Tanvi,</h2>
+<div class="peony-garden" aria-label="Pink peony flowers">
+<svg class="peony" viewBox="0 0 100 110" role="img" aria-label="Pink peony"><g fill="#eaa1bd" stroke="#d982a5" stroke-width="1.2"><ellipse cx="50" cy="31" rx="16" ry="29"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(45 50 48)"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(90 50 48)"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(135 50 48)"/></g><g fill="#f6c2d2" stroke="#df91ad" stroke-width="1"><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(22 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(82 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(142 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(202 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(262 50 50)"/></g><circle cx="50" cy="50" r="8" fill="#f7d78b"/><path d="M50 75 Q48 94 36 108 M50 82 Q62 94 67 108" fill="none" stroke="#8da77b" stroke-width="3" stroke-linecap="round"/><path d="M45 91 Q23 78 20 93 Q34 103 45 91 M57 94 Q77 77 82 91 Q72 104 57 94" fill="#a9bd98"/></svg>
+<svg class="peony" viewBox="0 0 100 110" role="img" aria-label="Blush peony"><g fill="#d98eae" stroke="#c9779b" stroke-width="1.2"><ellipse cx="50" cy="31" rx="16" ry="29"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(45 50 48)"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(90 50 48)"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(135 50 48)"/></g><g fill="#f2b8cb" stroke="#d98eae" stroke-width="1"><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(22 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(82 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(142 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(202 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(262 50 50)"/></g><circle cx="50" cy="50" r="8" fill="#f7d78b"/><path d="M50 75 Q48 94 36 108 M50 82 Q62 94 67 108" fill="none" stroke="#8da77b" stroke-width="3" stroke-linecap="round"/><path d="M45 91 Q23 78 20 93 Q34 103 45 91 M57 94 Q77 77 82 91 Q72 104 57 94" fill="#a9bd98"/></svg>
+<svg class="peony" viewBox="0 0 100 110" role="img" aria-label="Soft pink peony"><g fill="#efb0c5" stroke="#d98eae" stroke-width="1.2"><ellipse cx="50" cy="31" rx="16" ry="29"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(45 50 48)"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(90 50 48)"/><ellipse cx="50" cy="31" rx="16" ry="29" transform="rotate(135 50 48)"/></g><g fill="#f9d0dc" stroke="#e7a3ba" stroke-width="1"><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(22 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(82 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(142 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(202 50 50)"/><ellipse cx="50" cy="39" rx="12" ry="22" transform="rotate(262 50 50)"/></g><circle cx="50" cy="50" r="8" fill="#f7d78b"/><path d="M50 75 Q48 94 36 108 M50 82 Q62 94 67 108" fill="none" stroke="#8da77b" stroke-width="3" stroke-linecap="round"/><path d="M45 91 Q23 78 20 93 Q34 103 45 91 M57 94 Q77 77 82 91 Q72 104 57 94" fill="#a9bd98"/></svg>
+</div><h2>Hey Tanvi,</h2>
 <p>I'm genuinely sorry for not texting you on time and not explaining things properly. I know I messed up, and I'm trying to change my ways and become better at communicating.</p>
 <p>You matter to me, and I don't want my actions to make you feel otherwise.</p>
 <p>I'll try to show you through my actions, not just words. ❤️</p>
@@ -50,12 +66,13 @@ button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 #5e4d7
 </section>
 </main>
 <script>
-const open=document.getElementById('open'),note=document.getElementById('note'),song=document.getElementById('song');
-open.addEventListener('click',()=>{
- if(note.classList.contains('show')){note.classList.remove('show');open.textContent='Open your little note ✉️';song.pause();song.currentTime=0;return}
- note.classList.add('show');open.textContent='Close the note 💌';song.currentTime=0;song.volume=0.85;const playback=song.play();if(playback)playback.catch(error=>console.warn('Audio playback failed:',error));
+const open=document.getElementById('open'),note=document.getElementById('note'),song=document.getElementById('song'),caption=document.getElementById('envelope-caption');
+function toggleNote(){
+ if(note.classList.contains('show')){note.classList.remove('show');open.classList.remove('opened');caption.textContent='Tap the envelope to open';open.setAttribute('aria-label',"Open Tanvi's letter");song.pause();song.currentTime=0;return}
+ note.classList.add('show');open.classList.add('opened');caption.textContent='Your letter is open';open.setAttribute('aria-label',"Close Tanvi's letter");song.currentTime=0;song.volume=0.85;const playback=song.play();if(playback)playback.catch(error=>console.warn('Audio playback failed:',error));
  for(let i=0;i<34;i++){const bit=document.createElement('span');bit.className='confetti';bit.textContent=['✦','♥','🌼','♡','•'][i%5];bit.style.left=Math.random()*100+'vw';bit.style.fontSize=(12+Math.random()*16)+'px';bit.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(bit);bit.addEventListener('animationend',()=>bit.remove())}
-});
+}
+open.addEventListener('click',toggleNote);open.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNote()}});
 for(let i=0;i<12;i++){const e=document.createElement('span');e.className='floaty';e.textContent=['♡','✿','☁'][i%3];e.style.left=Math.random()*100+'vw';e.style.animationDelay=(-Math.random()*9)+'s';e.style.fontSize=(15+Math.random()*16)+'px';document.body.appendChild(e)}
 </script>
 </body></html>
